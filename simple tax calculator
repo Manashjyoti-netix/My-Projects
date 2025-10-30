@@ -1,0 +1,54 @@
+#include <stdio.h>
+
+int main() {
+    float amount, tax_rate;
+    float cgst, sgst, utgst, total_tax, total_amount;
+    
+    // Get input from user
+    printf("=== Simple Tax Calculator ===\n");
+    printf("Enter the amount: ");
+    scanf("%f", &amount);
+    
+    printf("Enter the tax rate (in %%): ");
+    scanf("%f", &tax_rate);
+    
+    // Validate input
+    if (amount <= 0 || tax_rate < 0) {
+        printf("Error: Amount must be positive and tax rate cannot be negative.\n");
+        return 1;
+    }
+    
+    // Calculate individual tax components
+    // CGST and SGST are each half of the total tax rate
+    // UTGST is used in union territories instead of SGST
+    float individual_rate = tax_rate / 2.0;
+    
+    cgst = (amount * individual_rate) / 100;
+    sgst = (amount * individual_rate) / 100;
+    utgst = (amount * individual_rate) / 100;
+    total_tax = amount * (tax_rate / 100);
+    total_amount = amount + total_tax;
+    
+    // Display results
+    printf("\n=== Tax Calculation Results ===\n");
+    printf("Base Amount: ₹%.2f\n", amount);
+    printf("Tax Rate: %.2f%%\n", tax_rate);
+    printf("----------------------------\n");
+    printf("CGST (%.2f%%): ₹%.2f\n", individual_rate, cgst);
+    printf("SGST (%.2f%%): ₹%.2f\n", individual_rate, sgst);
+    printf("UTGST (%.2f%%): ₹%.2f\n", individual_rate, utgst);
+    printf("----------------------------\n");
+    printf("Total Tax: ₹%.2f\n", total_tax);
+    printf("Total Amount: ₹%.2f\n", total_amount);
+    printf("============================\n");
+    
+    // Additional information
+    printf("\nNote:\n");
+    printf("- CGST (Central GST) goes to central government\n");
+    printf("- SGST (State GST) goes to state government\n");
+    printf("- UTGST (Union Territory GST) is for union territories\n");
+    printf("- For states, use CGST + SGST\n");
+    printf("- For union territories, use CGST + UTGST\n");
+    
+    return 0;
+}
